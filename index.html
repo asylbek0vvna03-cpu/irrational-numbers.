@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Иррациональные числа — интерактивный урок</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d35;--panel2:#1b2542;--ink:#f5f6ff;--muted:#b9c1df;--violet:#9c8cff;--cyan:#6de1e6;--pink:#f49ad7;--line:rgba(255,255,255,.13);--good:#70e0ad;--bad:#ff8f9d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 10%,#29205a 0,transparent 28%),radial-gradient(circle at 10% 80%,#10394a 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.deck{height:100svh;width:100%;position:relative}.slide{position:absolute;inset:0;padding:clamp(22px,5vw,64px) clamp(22px,7vw,100px) 100px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px) scale(.985);pointer-events:none;transition:opacity .45s ease,transform .45s ease;overflow-y:auto}.slide.active{opacity:1;transform:none;pointer-events:auto}.eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800;margin-bottom:16px}.kicker{color:var(--muted);font-size:clamp(.95rem,1.6vw,1.1rem);line-height:1.55;max-width:780px}h1{font-size:clamp(2.8rem,7vw,6.8rem);line-height:.98;letter-spacing:-.06em;margin:0 0 22px;font-weight:850}h2{font-size:clamp(2rem,4.5vw,4rem);letter-spacing:-.045em;line-height:1.05;margin:0 0 22px}h3{font-size:1.15rem;margin:0 0 10px}.accent{color:var(--violet)}.cyan{color:var(--cyan)}.pink{color:var(--pink)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}.card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:22px;padding:clamp(17px,2.4vw,28px);box-shadow:0 16px 50px rgba(0,0,0,.16)}.card p,.card li{color:var(--muted);line-height:1.55}.bigmath{font-size:clamp(2.4rem,6vw,5rem);font-weight:800;letter-spacing:-.05em}.math{font-family:Georgia,serif;font-style:italic}.pill{display:inline-flex;padding:7px 12px;border:1px solid rgba(156,140,255,.4);background:rgba(156,140,255,.12);border-radius:99px;color:#d8d1ff;font-size:.83rem;font-weight:700;margin:4px 5px 4px 0}.hero-art{position:absolute;right:7%;top:18%;font-size:clamp(8rem,24vw,20rem);font-weight:800;color:rgba(156,140,255,.12);z-index:-1;animation:float 6s ease-in-out infinite}.orb{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(55px);opacity:.25;z-index:-1;background:var(--violet);right:12%;bottom:12%}@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}.formula{font-size:clamp(1.6rem,3.5vw,3rem);font-weight:750;color:var(--ink);padding:18px 22px;border-radius:18px;background:rgba(109,225,230,.08);border:1px solid rgba(109,225,230,.25);display:inline-block}.sequence{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.number{padding:12px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-size:1.2rem;font-weight:750}.arrow{color:var(--cyan);font-size:1.4rem}.line-wrap{padding:24px 14px 12px;background:var(--panel);border-radius:20px;border:1px solid var(--line);margin-top:20px}.numberline{height:95px;position:relative;margin:0 20px}.axis{position:absolute;left:0;right:0;top:53px;height:3px;background:#8d95b8}.tick{position:absolute;top:43px;width:2px;height:22px;background:#c9ccef}.tick span{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:.85rem;color:var(--muted)}.dot{position:absolute;top:43px;width:17px;height:17px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 7px rgba(109,225,230,.15);transform:translateX(-50%)}.dot span{position:absolute;top:-32px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--cyan);font-weight:800}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.step{padding:17px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}.step b{display:block;color:var(--cyan);font-size:1.35rem;margin-bottom:8px}.step p{margin:0;color:var(--muted);line-height:1.45}.quiz{margin-top:18px}.choice{display:block;width:100%;text-align:left;padding:14px 17px;border-radius:14px;background:#1b2542;color:var(--ink);border:1px solid var(--line);margin:9px 0;cursor:pointer;font:inherit;transition:.2s}.choice:hover{border-color:var(--violet);transform:translateX(3px)}.choice.correct{border-color:var(--good);background:rgba(112,224,173,.12)}.choice.wrong{border-color:var(--bad);background:rgba(255,143,157,.1)}.feedback{min-height:26px;color:var(--muted);margin-top:10px;font-weight:650}.reveal{opacity:0;transform:translateY(12px);transition:.5s}.reveal.show{opacity:1;transform:none}.controls{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,4vw,48px);background:rgba(8,12,25,.84);backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:20}.progress{height:5px;background:#303956;border-radius:10px;flex:1;overflow:hidden}.progress span{display:block;height:100%;width:8.333%;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .35s}.counter{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem;min-width:55px}.navbtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:13px;padding:10px 15px;font-weight:750;cursor:pointer}.navbtn:disabled{opacity:.35;cursor:not-allowed}.hint{font-size:.78rem;color:var(--muted);margin-left:auto}.small{font-size:.9rem;color:var(--muted);line-height:1.55}.tagline{font-weight:800;color:var(--cyan);font-size:1.1rem;letter-spacing:.02em}.circle{width:160px;height:160px;border-radius:50%;border:2px dashed var(--violet);display:grid;place-items:center;font-size:2.4rem;color:var(--violet);margin:auto;position:relative}.circle:before,.circle:after{content:"";position:absolute;background:var(--line)}.circle:before{height:1px;width:190px}.circle:after{width:1px;height:190px}.shape{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}.shape svg{max-width:100%;height:auto}.footer-note{font-size:.78rem;color:#8e97b7;margin-top:22px}
+@media(max-width:720px){.slide{padding:24px 20px 95px;justify-content:flex-start;padding-top:8vh}.grid,.cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero-art{right:4%;top:10%;font-size:9rem;opacity:.7}.hint{display:none}.controls{gap:8px}.navbtn{padding:10px 12px}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<section class="slide active">
+ <div class="eyebrow">Математика · 8 класс · Урок</div>
+ <div class="hero-art">√2</div><div class="orb"></div>
+ <h1>Иррацио-<br><span class="accent">нальные</span><br>числа</h1>
+ <p class="kicker">Числа, которые нельзя записать в виде обычной дроби. Давайте разберёмся, как их узнать, где они встречаются и почему они важны.</p>
+ <div class="sequence"><span class="pill">√2</span><span class="pill">√3</span><span class="pill">π</span><span class="pill">√5</span></div>
+ <p class="footer-note">Интерактивная презентация · Используйте стрелки или кнопки снизу</p>
+</section>
+
+<section class="slide">
+ <div class="eyebrow">02 · Новое понятие</div><h2>Что такое иррациональное число?</h2>
+ <div class="cols">
+  <div><p class="kicker">Иррациональное число — это число, которое <b>нельзя представить в виде дроби</b> m/n, где m и n — целые числа, а n ≠ 0.</p>
+   <div class="formula">m/n, где n ≠ 0</div>
+   <p class="small">Его десятичная запись бесконечна и не имеет повторяющегося периода.</p></div>
+  <div class="card"><div class="bigmath accent">√2</div><h3>1,41421356…</h3><p>Цифры после запятой продолжаются бесконечно и не образуют повторяющийся блок.</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="eyebrow">03 · Примеры</div><h2>Узнаём иррациональные числа</h2>
+ <div class="grid">
+  <div class="card"><div class="bigmath accent">√2</div><p>≈ 1,4142…</p><span class="pill">иррациональное</span></div>
+  <div class="card"><div class="bigmath cyan">√3</div><p>≈ 1,7320…</p><span class="pill">иррациональное</span></div>
+  <div class="card"><div class="bigmath pink">π</div><p>≈ 3,14159…</p><span class="pill">иррациональное</span></div>
+  <div class="card"><div class="bigmath">√5</div><p>≈ 2,2360…</p><span class="pill">иррациональное</span></div>
+ </div>
+ <p class="small">Запомните: √9 = 3 — рациональное число. Не каждый квадратный корень является иррациональным.</p>
+</section>
+<section class="slide">
+ <div class="eyebrow">04 · Важное различие</div><h2>Не каждый корень — иррациональный</h2>
+ <div class="cols">
+  <div class="card"><h3 class="cyan">Корень извлекается точно</h3><div class="bigmath">√25 = 5</div><p>Ответ — целое число. Значит, оно рациональное.</p></div>
+  <div class="card"><h3 class="pink">Корень не извлекается точно</h3><div class="bigmath">√7 ≈ 2,645…</div><p>Десятичная запись бесконечна и непериодична. Число иррациональное.</p></div>
+ </div>
+ <div class="steps"><div class="step"><b>1</b><p>Проверьте, является ли число под корнем полным квадратом.</p></div><div class="step"><b>2</b><p>Если корень целый, число рациональное.</p></div><div class="step"><b>3</b><p>Если корень из целого числа не извлекается точно, результат иррациональный.</p></div></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">05 · Геометрия</div><h2>Откуда появляется √2?</h2>
+ <div class="cols">
+  <div><p class="kicker">Представим квадрат со стороной 1. По теореме Пифагора диагональ равна:</p><div class="formula">d² = 1² + 1² = 2</div><p class="formula" style="margin-top:12px">d = √2</p><p class="small">Так мы получаем отрезок длиной √2, хотя сторона квадрата равна всего 1.</p></div>
+  <div class="card shape"><svg viewBox="0 0 300 260" role="img" aria-label="Квадрат со стороной один и диагональю корень из двух"><rect x="55" y="35" width="180" height="180" fill="rgba(156,140,255,.12)" stroke="#9c8cff" stroke-width="3"/><line x1="55" y1="215" x2="235" y2="35" stroke="#6de1e6" stroke-width="4"/><text x="145" y="130" fill="#6de1e6" font-size="18" font-weight="bold" transform="rotate(-45 145 130)">√2</text><text x="135" y="238" fill="#b9c1df" font-size="15">1</text><text x="32" y="130" fill="#b9c1df" font-size="15">1</text></svg></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="eyebrow">06 · Числовая прямая</div><h2>Где находится √2?</h2>
+ <p class="kicker">Мы знаем, что √2 ≈ 1,414. Значит, это число находится между 1 и 2, ближе к 1.</p>
+ <div class="line-wrap"><div class="numberline"><div class="axis"></div><div class="tick" style="left:0%"><span>0</span></div><div class="tick" style="left:25%"><span>0,5</span></div><div class="tick" style="left:50%"><span>1</span></div><div class="tick" style="left:75%"><span>1,5</span></div><div class="tick" style="left:100%"><span>2</span></div><div class="dot" style="left:70.7%"><span>√2</span></div></div></div>
+ <div class="grid"><div class="card"><h3>Приближённое значение</h3><div class="bigmath cyan">1,41</div><p>Округлили √2 до сотых.</p></div><div class="card"><h3>Важно понимать</h3><p>1,41 — рациональное число. Это только приближение к √2, а не точная запись √2.</p></div></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">07 · Сравнение</div><h2>Рациональные и иррациональные</h2>
+ <div class="grid">
+  <div class="card"><h3 class="cyan">Рациональные</h3><ul><li>Можно записать в виде m/n.</li><li>Десятичная запись конечная или периодическая.</li><li>Примеры: 5; −2/3; 0,75; 0,121212…</li></ul></div>
+  <div class="card"><h3 class="pink">Иррациональные</h3><ul><li>Нельзя записать в виде m/n.</li><li>Десятичная запись бесконечная и непериодическая.</li><li>Примеры: √2; √7; π.</li></ul></div>
+ </div>
+ <p class="tagline">Рациональные ∪ иррациональные = действительные числа</p>
+</section>
+<section class="slide">
+ <div class="eyebrow">08 · Применение</div><h2>Где встречаются эти числа?</h2>
+ <div class="grid">
+  <div class="card"><div class="bigmath accent">π</div><h3>Окружность</h3><p>Число π используют при вычислении длины окружности: C = 2πr.</p></div>
+  <div class="card"><div class="bigmath cyan">√2</div><h3>Строительство и дизайн</h3><p>Диагональ квадратной плитки со стороной 1 равна √2.</p></div>
+  <div class="card"><div class="bigmath pink">√3</div><h3>Геометрия</h3><p>Высота равностороннего треугольника со стороной 2 равна √3.</p></div>
+  <div class="card"><div class="bigmath">π</div><h3>Наука</h3><p>Число π встречается в физике, инженерии и вычислениях, связанных с круговым движением.</p></div>
+ </div>
+</section>
+<section class="slide">
+ <div class="eyebrow">09 · Практика</div><h2>Определите тип числа</h2>
+ <p class="kicker">Нажмите на правильный ответ. После выбора появится объяснение.</p>
+ <div class="card quiz" data-quiz="1"><h3>1. Какое число иррациональное?</h3><button class="choice" data-correct="false">A · 0,25</button><button class="choice" data-correct="true">B · √6</button><button class="choice" data-correct="false">C · √49</button><div class="feedback"></div></div>
+ <div class="card quiz" data-quiz="2"><h3>2. Какое равенство верное?</h3><button class="choice" data-correct="false">A · √36 — иррациональное</button><button class="choice" data-correct="true">B · √36 = 6</button><button class="choice" data-correct="false">C · π = 3,14 точно</button><div class="feedback"></div></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">10 · Мини-викторина</div><h2>Верно или неверно?</h2>
+ <p class="kicker">Проверьте себя. Для каждого утверждения выберите ответ.</p>
+ <div class="card quiz" data-quiz="3"><h3>Любое целое число рациональное.</h3><button class="choice" data-correct="true">Верно</button><button class="choice" data-correct="false">Неверно</button><div class="feedback"></div></div>
+ <div class="card quiz" data-quiz="4"><h3>Число 0,333… иррациональное.</h3><button class="choice" data-correct="false">Верно</button><button class="choice" data-correct="true">Неверно</button><div class="feedback"></div></div>
+ <div class="card quiz" data-quiz="5"><h3>√11 — иррациональное число.</h3><button class="choice" data-correct="true">Верно</button><button class="choice" data-correct="false">Неверно</button><div class="feedback"></div></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">11 · Подводим итог</div><h2>Что важно запомнить?</h2>
+ <div class="steps"><div class="step"><b>01</b><p>Иррациональное число нельзя представить в виде дроби двух целых чисел.</p></div><div class="step"><b>02</b><p>Его десятичная запись бесконечна и непериодична.</p></div><div class="step"><b>03</b><p>Примеры: √2, √3, √5, π. Но √25 = 5 — рациональное.</p></div></div>
+ <div class="card" style="margin-top:22px"><h3>Рефлексия «Светофор»</h3><p><span class="cyan">● Зелёный</span> — всё понял(а), могу объяснить. &nbsp; <span style="color:#ffd76d">● Жёлтый</span> — остались вопросы. &nbsp; <span class="pink">● Красный</span> — нужна помощь.</p></div>
+</section>
+<section class="slide">
+ <div class="eyebrow">12 · Домашняя работа</div><h2>Закрепляем знания</h2>
+ <div class="grid">
+  <div class="card"><h3 class="cyan">Обязательная часть</h3><ol><li>Выучить определение иррационального числа.</li><li>Разделить на рациональные и иррациональные: 4; √8; 0,6; π; √64; −7/5.</li><li>Объяснить, почему √49 рациональное, а √10 — иррациональное.</li></ol></div>
+  <div class="card"><h3 class="pink">Творческое задание</h3><p>Найдите пример применения числа π или квадратного корня в реальной жизни. Подготовьте короткое объяснение или рисунок.</p><div class="circle">π</div></div>
+ </div>
+ <p class="tagline" style="margin-top:24px">Математика помогает увидеть то, что не всегда заметно с первого взгляда.</p>
+ <p class="footer-note">Конец урока · Спасибо за работу!</p>
+</section>
+</div>
+<div class="controls"><button class="navbtn" id="prev" aria-label="Предыдущий слайд">←</button><div class="progress"><span id="bar"></span></div><div class="counter" id="counter">01 / 12</div><button class="navbtn" id="next">Далее →</button><span class="hint">← → пробел · F — полный экран</span></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const bar=document.getElementById('bar'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===current);if(i===current){s.scrollTop=0;s.querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));}});bar.style.width=((current+1)/slides.length*100)+'%';counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');prev.disabled=current===0;next.disabled=current===slides.length-1;}
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}});
+document.querySelectorAll('.quiz').forEach(q=>{q.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{if(q.dataset.done)return;q.dataset.done='1';const ok=btn.dataset.correct==='true';btn.classList.add(ok?'correct':'wrong');q.querySelectorAll('.choice').forEach(b=>{if(b.dataset.correct==='true')b.classList.add('correct');b.disabled=true});const f=q.querySelector('.feedback');f.textContent=ok?'Правильно! Хороший ответ.':'Не совсем. Правильный вариант подсвечен зелёным. Попробуйте объяснить почему.';f.style.color=ok?'var(--good)':'var(--bad)';}));});
+show(0);
+</script>
+</body>
+</html>
